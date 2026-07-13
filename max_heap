@@ -1,0 +1,111 @@
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class MaxHeap {
+    vector<int> heap;
+
+public:
+    // Check if heap is empty
+    bool isEmpty() {
+        return heap.size() == 0;
+    }
+
+    // Return size of heap
+    int getSize() {
+        return heap.size();
+    }
+
+    // Return maximum element
+    int getMax() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return heap[0];
+    }
+
+    // Insert an element
+    void insert(int value) {
+        heap.push_back(value);
+
+        int childIndex = heap.size() - 1;
+
+        while (childIndex > 0) {
+            int parentIndex = (childIndex - 1) / 2;
+
+            if (heap[parentIndex] < heap[childIndex]) {
+                swap(heap[parentIndex], heap[childIndex]);
+                childIndex = parentIndex;
+            } else {
+                break;
+            }
+        }
+    }
+
+    // Remove maximum element
+    int removeMax() {
+        if (isEmpty()) {
+            return -1;
+        }
+
+        int ans = heap[0];
+
+        heap[0] = heap.back();
+        heap.pop_back();
+
+        int index = 0;
+
+        while (true) {
+            int leftChild = 2 * index + 1;
+            int rightChild = 2 * index + 2;
+            int largest = index;
+
+            if (leftChild < heap.size() && heap[leftChild] > heap[largest])
+                largest = leftChild;
+
+            if (rightChild < heap.size() && heap[rightChild] > heap[largest])
+                largest = rightChild;
+
+            if (largest == index)
+                break;
+
+            swap(heap[index], heap[largest]);
+            index = largest;
+        }
+
+        return ans;
+    }
+
+    // Print heap
+    void print() {
+        for (int x : heap)
+            cout << x << " ";
+        cout << endl;
+    }
+};
+
+int main() {
+    MaxHeap h;
+
+    h.insert(50);
+    h.insert(30);
+    h.insert(70);
+    h.insert(20);
+    h.insert(60);
+
+    cout << "Heap: ";
+    h.print();
+
+    cout << "Maximum: " << h.getMax() << endl;
+    cout << "Size: " << h.getSize() << endl;
+    cout << "Is Empty: " << h.isEmpty() << endl;
+
+    cout << "Removed Max: " << h.removeMax() << endl;
+
+    cout << "Heap after removal: ";
+    h.print();
+
+    return 0;
+}
+
